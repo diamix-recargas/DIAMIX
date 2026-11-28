@@ -1,0 +1,540 @@
+:root {
+    --black-pure: #000000;
+    --dark-card: #0b0e13;
+    --dark-item: #121720;
+    --border-dark: #1d2430;
+    --neon-green: #00ff66;
+    --neon-green-glow: rgba(0, 255, 102, 0.35);
+    --green-deep: #042111;
+    --white: #ffffff;
+    --gray: #8b94a3;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: var(--black-pure);
+    color: var(--white);
+    max-width: 520px;
+    margin: 0 auto;
+    padding-bottom: 95px;
+    border-left: 1px solid #12161f;
+    border-right: 1px solid #12161f;
+    min-height: 100vh;
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.9rem 1rem;
+    background: var(--black-pure);
+}
+
+.header-left, .header-right {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.brand-logo, .brand-badge {
+    background: var(--green-deep);
+    border: 2px solid var(--neon-green);
+    color: var(--neon-green);
+    padding: 0.4rem 0.65rem;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    box-shadow: 0 0 12px var(--neon-green-glow);
+}
+
+.apodo-btn {
+    background: var(--dark-card);
+    border: 1px solid var(--border-dark);
+    color: var(--white);
+    padding: 0.5rem 0.95rem;
+    border-radius: 99px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    cursor: pointer;
+}
+
+.apodo-btn span {
+    background: #1a202c;
+    color: var(--gray);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+}
+
+.icon-btn, .notif-btn {
+    background: var(--dark-card);
+    border: 1px solid var(--border-dark);
+    color: var(--white);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    position: relative;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.notif-dot, .notif-badge {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    background: var(--neon-green);
+    color: #000000;
+    font-size: 0.72rem;
+    font-weight: 800;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 8px var(--neon-green);
+}
+
+.country-selector, .country-box {
+    background: var(--dark-card);
+    border: 1px solid var(--border-dark);
+    padding: 0.5rem 0.8rem;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+.wa-banner {
+    background: linear-gradient(90deg, #031f0f 0%, #07381c 50%, #031f0f 100%);
+    border-top: 1.5px solid #0d5c30;
+    border-bottom: 1.5px solid #0d5c30;
+    padding: 0.65rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: #e6fff0;
+    cursor: pointer;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--neon-green);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--neon-green);
+    flex-shrink: 0;
+}
+
+.app-container {
+    padding: 1.25rem 1rem;
+}
+
+.section-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.title-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.green-line {
+    width: 4px;
+    height: 36px;
+    background: var(--neon-green);
+    border-radius: 4px;
+    box-shadow: 0 0 10px var(--neon-green);
+}
+
+.title-bar h2 {
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+.title-bar p {
+    font-size: 0.7rem;
+    color: var(--gray);
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+.btn-outline {
+    background: var(--dark-card);
+    border: 1px solid var(--border-dark);
+    color: var(--white);
+    padding: 0.5rem 0.85rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.carousel-wrapper {
+    display: flex;
+    gap: 0.85rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.carousel-wrapper::-webkit-scrollbar {
+    display: none;
+}
+
+.promo-card {
+    min-width: 82%;
+    background: radial-gradient(circle at top right, #1d1035, #090d14 70%);
+    border: 2px solid var(--neon-green);
+    border-radius: 18px;
+    padding: 1.15rem;
+    box-shadow: 0 0 20px rgba(0, 255, 102, 0.22);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 155px;
+}
+
+.promo-badge {
+    background: var(--neon-green);
+    color: #000000;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 7px;
+    align-self: flex-start;
+    margin-bottom: 1rem;
+}
+
+.promo-card h3 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+}
+
+.promo-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+    color: var(--neon-green);
+    font-weight: 800;
+}
+
+.promo-arrow {
+    border: 1.5px solid var(--neon-green);
+    color: var(--neon-green);
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.page-indicator {
+    font-size: 0.88rem;
+    color: var(--gray);
+    font-weight: 700;
+}
+
+.page-indicator strong {
+    color: var(--white);
+}
+
+.progress-bar {
+    flex: 1;
+    height: 4px;
+    background: #181d26;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 33%;
+    height: 100%;
+    background: var(--neon-green);
+    box-shadow: 0 0 8px var(--neon-green);
+    transition: width 0.3s;
+}
+
+.arrows {
+    display: flex;
+    gap: 0.45rem;
+}
+
+.arrow-btn {
+    background: var(--dark-card);
+    border: 1px solid var(--border-dark);
+    color: var(--white);
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 800;
+  }
+.repeat-card {
+    background: var(--dark-card);
+    border: 1px solid var(--border-dark);
+    border-radius: 18px;
+    padding: 1rem;
+    margin-top: 1.5rem;
+}
+
+.repeat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.game-mini {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.game-thumb {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #ff4500, #ffaa00);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.repeat-tag {
+    font-size: 0.7rem;
+    color: var(--neon-green);
+    font-weight: 800;
+}
+
+.game-mini h3 {
+    font-size: 1rem;
+    font-weight: 800;
+    margin-top: 2px;
+}
+
+.btn-repeat {
+    background: var(--green-deep);
+    border: 1.5px solid var(--neon-green);
+    color: var(--neon-green);
+    padding: 0.5rem 0.95rem;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.quick-packs {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.quick-packs::-webkit-scrollbar {
+    display: none;
+}
+
+.q-pack {
+    min-width: 155px;
+    background: var(--dark-item);
+    border: 1px solid var(--border-dark);
+    border-radius: 14px;
+    padding: 0.8rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.q-pack:hover {
+    border-color: var(--neon-green);
+    background: #062112;
+}
+
+.q-pack-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+}
+
+.q-pack-price {
+    color: var(--neon-green);
+    font-size: 0.92rem;
+    font-weight: 800;
+}
+
+.products-section {
+    margin-top: 1.8rem;
+}
+
+.center-title {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.category-tabs {
+    background: var(--dark-card);
+    border: 1px solid var(--border-dark);
+    border-radius: 22px;
+    padding: 0.7rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-bottom: 1.2rem;
+}
+
+.tab-btn {
+    background: transparent;
+    border: 1.5px solid transparent;
+    color: var(--gray);
+    padding: 0.5rem 0.95rem;
+    border-radius: 14px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    cursor: pointer;
+}
+
+.tab-btn.active {
+    background: var(--green-deep);
+    border-color: var(--neon-green);
+    color: var(--neon-green);
+    box-shadow: 0 0 12px rgba(0, 255, 102, 0.2);
+}
+
+.count {
+    background: #1a212e;
+    color: var(--white);
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+}
+
+.game-tile {
+    background: var(--dark-card);
+    border: 1.5px solid var(--neon-green);
+    border-radius: 16px;
+    overflow: hidden;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 0 15px var(--neon-green-glow);
+}
+
+.tile-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.tile-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: var(--neon-green);
+    color: #000000;
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+}
+
+.tile-info {
+    background: #07090c;
+}
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    max-width: 520px;
+    background: #030405;
+    border-top: 1px solid #161b24;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0.55rem 0;
+    z-index: 100;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: var(--gray);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    gap: 0.2rem;
+}
+
+.nav-item.active {
+    color: var(--neon-green);
+}
+
+.nav-icon {
+    font-size: 1.25rem;
+}
+
+.support-center {
+    margin-top: -26px;
+}
+
+.avatar-circle {
+    width: 50px;
+    height: 50px;
+    background: var(--neon-green);
+    color: #000000;
+    border: 3px solid #000000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: 0 0 16px var(--neon-green);
+  }
+  
