@@ -9,14 +9,27 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('selected-game-name').textContent = `🔥 ${juegoUrl}`;
     document.getElementById('dock-game-title').textContent = juegoUrl;
 
-    let selectedPack = PACKS_DATA.diamantes;
+    let selectedPack = PACKS_DATA.diamantes[0];
+    let descuentoActivo = false;
 
-    function actualizarBarraPago() {
-        document.getElementById('dock-pack-title').textContent = selectedPack.nombre;
-        document.getElementById('dock-total').textContent = selectedPack.precio;
+    function calcularPrecioFinal(precioStr) {
+        const num = parseInt(precioStr.replace(/\./g, ''), 10);
+        if (!descuentoActivo) return { finalStr: precioStr, ahorroStr: "0" };
+        const descuento = Math.round(num * 0.02);
+        const finalNum = num - descuento;
+        return {
+            finalStr: finalNum.toLocaleString('es-AR'),
+            ahorroStr: descuento.toLocaleString('es-AR')
+        };
     }
 
-    function renderPacks(categoria) {
+    function actualizarBarraPago() {
+        const calc = calcularPrecioFinal(selectedPack.precio);
+        document.getElementById('dock-pack-title').textContent = selectedPack.nombre;
+        document.getElementById('dock-total').textContent = calc.finalStr;
+        document.getElementById('det-disc').textContent = descuentoActivo ? `- ARS ${calc.ahorroStr} (Cupón FRIX 2%)` : "ARS 0";
+                          }
+        function renderPacks(categoria) {
         packsGrid.innerHTML = '';
         PACKS_DATA[categoria].forEach((pack, index) => {
             const card = document.createElement('div');
@@ -26,11 +39,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 actualizarBarraPago();
             }
 
+            const calc = calcularPrecioFinal(pack.precio);
             card.className = `pack-card ${isSelected ? 'selected' : ''}`;
             card.innerHTML = `
                 <div class="pack-info">
                     <h4>${pack.nombre}</h4>
-                    <div class="pack-price"><small>ARS</small> ${pack.precio}</div>
+                    <div class="pack-price"><small>ARS</small> ${calc.finalStr}</div>
                 </div>
                 <div class="pack-icon">${pack.icono}</div>
                 ${pack.popular ? '<span class="popular-badge">★ MÁS POPULAR</span>' : ''}
@@ -46,7 +60,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     renderPacks('diamantes');
-              document.querySelectorAll('.p-tab').forEach(tab => {
+
+    document.querySelectorAll('.p-tab').forEach(tab => {
         tab.onclick = () => {
             document.querySelectorAll('.p-tab').forEach(t => t.classList.remove('active'));
             tab.classList.add('active');
@@ -58,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const val = idInput.value.trim();
         document.getElementById('det-id').textContent = val || "Sin ingresar";
         if (val.length >= 7 && /^\d+$/.test(val)) {
-            idStatus.textContent = `✓ Cuenta verificada: DIAMIX_USER_${val.slice(-3)}`;
+            idStatus.textContent = `✓ ID listo para recargar (${val})`;
             idStatus.classList.add('valid');
             step1Badge.textContent = '✓';
             step1Badge.classList.add('done');
@@ -89,7 +104,8 @@ document.addEventListener('DOMContentLoaded', () => {
             alert('Debes aceptar los Términos y Condiciones para continuar.');
             return;
         }
-        window.location.href = `pago.html?juego=${encodeURIComponent(juegoUrl)}&pack=${encodeURIComponent(selectedPack.nombre)}&total=${encodeURIComponent(selectedPack.precio)}&id=${encodeURIComponent(idVal)}`;
+        const calc = calcularPrecioFinal(selectedPack.precio);
+        window.location.href = `pago.html?juego=${encodeURIComponent(juegoUrl)}&pack=${encodeURIComponent(selectedPack.nombre)}&total=${encodeURIComponent(calc.finalStr)}&id=${encodeURIComponent(idVal)}`;
     };
 
     document.getElementById('btn-save-id').onclick = () => {
@@ -97,8 +113,17 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     document.getElementById('btn-coupon').onclick = () => {
-        const code = prompt('Ingresa tu código de descuento DIAMIX:');
-        if (code) document.getElementById('det-disc').textContent = `Cupón ${code.toUpperCase()}`;
+        const code = prompt('Ingresá tu código de descuento DIAMIX:');
+        if (!code) return;
+        if (code.trim().toUpperCase() === 'FRIX') {
+            descuentoActivo = true;
+            const activeTab = document.querySelector('.p-tab.active').dataset.tab;
+            renderPacks(activeTab);
+            actualizarBarraPago();
+            alert('¡Código FRIX aplicado! Tenés 2% de descuento en todos los packs.');
+        } else {
+            alert('Código inválido. Probá con FRIX.');
+        }
     };
 
     document.getElementById('btn-edit-contact').onclick = () => {
@@ -106,4 +131,5 @@ document.addEventListener('DOMContentLoaded', () => {
         if (mail) document.getElementById('user-email').textContent = mail;
     };
 });
+                          
                             
