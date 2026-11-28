@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIAMIX | Paso 3 de 4</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="subir-comprobante.css">
+</head>
+<body>
+
+    <main class="step-container">
+        
+        <header class="step-header">
+            <div class="header-top">
+                <div>
+                    <span class="step-tag">MERCADO PAGO · PASO 3 DE 4</span>
+                    <h1>Tiene que verse el código</h1>
+                </div>
+                <button class="btn-close" onclick="window.location.href='index.html'">✕</button>
+            </div>
+
+            <div class="progress-segments">
+                <span class="seg active"></span>
+                <span class="seg active"></span>
+                <span class="seg active"></span>
+                <span class="seg"></span>
+            </div>
+        </header>
+
+        <p class="main-desc">
+            Podés transferir desde <strong>Mercado Pago</strong> al alias que aparece en <strong>DIAMIX</strong>. Al terminar, tocá <strong>Compartir comprobante</strong> y subí el archivo completo y legible a tu pedido.
+        </p>
+
+        <section class="example-card valid-card">
+            <div class="card-status-row">
+                <span class="status-ico green">✓</span>
+                <h2 class="green-text">Sí: comprobante completo</h2>
+            </div>
+
+            <div class="receipt-mockup">
+                <div class="rec-header">
+                    <span class="mp-badge">mercado pago</span>
+                    <span class="rec-type">Comprobante de transferencia</span>
+                    <span class="rec-date">Hoy · Transferencia enviada</span>
+                </div>
+                <div class="rec-amount" id="mock-amount-ok">$ 1.600,00</div>
+                <div class="rec-details">
+                    <div class="rec-line"><span>Origen:</span> <strong>Tu cuenta Mercado Pago</strong></div>
+                    <div class="rec-line"><span>Destino:</span> <strong>DIAMIX RECARGAS</strong></div>
+                    <div class="rec-line"><span>Alias:</span> <strong>diamix.recargas.mp</strong></div>
+                    <div class="rec-line code-highlight">
+                        <span>N.° de operación / Código:</span>
+                        <strong>#98472615304</strong>
+                    </div>
+                </div>
+                <div class="ej-pill">EJEMPLO</div>
+            </div>
+
+            <p class="card-caption">Este es el archivo que subís.</p>
+            <button class="btn-expand green-link" onclick="abrirZoom('ok')">⛶ Ampliar ejemplo</button>
+        </section>
+                <section class="example-card invalid-card">
+            <div class="card-status-row">
+                <span class="status-ico red">✕</span>
+                <h2 class="red-text">No: pantalla de confirmación</h2>
+            </div>
+
+            <div class="receipt-mockup confirm-mock">
+                <div class="conf-check">✓</div>
+                <div class="conf-title" id="mock-amount-no">Transferiste $ 1.600,00</div>
+                <div class="conf-alias">Alias: <strong>diamix.recargas.mp</strong></div>
+
+                <div class="share-arrow-wrap">
+                    <span class="green-pointer">↙</span>
+                    <div class="mp-share-btn">🔗 Compartir comprobante</div>
+                </div>
+                <div class="mp-sub-link">Hacer otra transferencia</div>
+
+                <div class="ej-pill">EJEMPLO</div>
+            </div>
+
+            <p class="card-caption red-caption">Desde acá, tocá <strong>Compartir comprobante</strong>.</p>
+            <button class="btn-expand red-link" onclick="abrirZoom('no')">⛶ Ampliar ejemplo</button>
+        </section>
+
+        <p class="footnote-text">
+            Datos ocultos solo en estos ejemplos. En tu pedido no tapes nada.
+        </p>
+
+        <footer class="step-footer">
+            <button class="btn-back" onclick="window.history.back()">←</button>
+            <button class="btn-next" id="btn-next-step">
+                Siguiente <span>→</span>
+            </button>
+        </footer>
+
+    </main>
+
+    <div id="zoom-modal" class="modal hidden">
+        <div class="modal-inner" id="zoom-box">
+            <button class="close-modal" id="close-zoom">✕</button>
+            <h3 id="zoom-title">Ejemplo de Comprobante Válido</h3>
+            <p id="zoom-desc"></p>
+            <div class="zoom-receipt" id="zoom-content"></div>
+        </div>
+    </div>
+
+    <script src="subir-comprobante-data.js"></script>
+    <script src="subir-comprobante.js"></script>
+</body>
+</html>
