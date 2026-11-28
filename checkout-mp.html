@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIAMIX | Transferencia Mercado Pago</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="checkout-mp.css">
+</head>
+<body>
+
+    <main class="transfer-container">
+        
+        <header class="step-header">
+            <div class="header-top">
+                <div>
+                    <span class="step-tag">MERCADO PAGO · PASO 1 DE 4</span>
+                    <h1>Así funciona este método</h1>
+                </div>
+                <button class="btn-close" onclick="window.history.back()">✕</button>
+            </div>
+
+            <div class="progress-segments">
+                <span class="seg active"></span>
+                <span class="seg"></span>
+                <span class="seg"></span>
+                <span class="seg"></span>
+            </div>
+        </header>
+
+        <p class="info-paragraph">
+            Este método funciona por <strong>transferencia directa a nuestro CVU / alias</strong> desde tu cuenta de Mercado Pago o billetera virtual. La recarga se acredita sola cuando detectamos tu pago.
+        </p>
+
+        <section class="bank-card" id="bank-fields"></section>
+
+        <button class="btn-next" id="btn-siguiente">
+            Siguiente <span>→</span>
+        </button>
+
+    </main>
+
+    <script src="checkout-mp-data.js"></script>
+    <script src="checkout-mp.js"></script>
+</body>
+</html>
