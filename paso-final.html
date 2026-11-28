@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIAMIX | Paso 4 de 4</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="paso-final.css">
+</head>
+<body>
+
+    <main class="step-container">
+        
+        <header class="step-header">
+            <div class="header-top">
+                <div>
+                    <span class="step-tag">MERCADO PAGO · PASO 4 DE 4</span>
+                    <h1>Antes de pagar</h1>
+                </div>
+                <button class="btn-close" onclick="window.location.href='index.html'">✕</button>
+            </div>
+
+            <div class="progress-segments">
+                <span class="seg active"></span>
+                <span class="seg active"></span>
+                <span class="seg active"></span>
+                <span class="seg active"></span>
+            </div>
+        </header>
+
+        <ul class="rules-list" id="rules-list"></ul>
+
+        <label class="ack-card" id="ack-card">
+            <input type="checkbox" id="ack-checkbox">
+            <div class="ack-box" id="ack-box">✓</div>
+            <div class="ack-texts">
+                <h3>Entendí todo</h3>
+                <p>Sé qué comprobante subir, que tiene que verse el código y quién es el titular de la cuenta.</p>
+            </div>
+        </label>
+
+        <footer class="step-footer">
+            <button class="btn-back" onclick="window.history.back()">←</button>
+            <button class="btn-continue" id="btn-continue" disabled>
+                <span>🛡️</span> Continuar con la transferencia
+            </button>
+        </footer>
+
+    </main>
+
+    <script src="paso-final-data.js"></script>
+    <script src="paso-final.js"></script>
+</body>
+</html>
