@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIAMIX | Recargas Rápidas</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-left">
+            <div class="brand-badge">💎<span>DX</span></div>
+            <button class="apodo-btn" id="btn-apodo"><span>@</span> Crea tu apodo ↗</button>
+        </div>
+        <div class="header-right">
+            <button class="icon-btn notif-btn">
+                🔔<span class="notif-dot">8</span>
+            </button>
+            <div class="country-selector">
+                🇦🇷 <span>⌄</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="wa-banner" onclick="alert('Abriendo Comunidad Oficial de DIAMIX en WhatsApp...')">
+        <span class="pulse-dot"></span>
+        <span>💬 Únete a nuestra Comunidad de WhatsApp ¡Súmate ahora!</span>
+    </div>
+
+    <main class="app-container">
+
+        <section class="news-section">
+            <div class="section-top">
+                <div class="title-bar">
+                    <div class="green-line"></div>
+                    <div>
+                        <h2>ÚLTIMAS NOVEDADES</h2>
+                        <p>TU PRÓXIMA AVENTURA EMPIEZA AQUÍ</p>
+                    </div>
+                </div>
+                <button class="btn-outline">Ver todas ↗</button>
+            </div>
+
+            <div class="carousel-wrapper" id="news-carousel"></div>
+
+            <div class="carousel-controls">
+                <div class="page-indicator"><strong id="slide-num">01</strong> / 03</div>
+                <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+                <div class="arrows">
+                    <button id="prev-slide" class="arrow-btn">←</button>
+                    <button id="next-slide" class="arrow-btn">→</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="repeat-card">
+            <div class="repeat-header">
+                <div class="game-mini">
+                    <div class="game-thumb">🔥</div>
+                    <div>
+                        <span class="repeat-tag">● REPETIR COMPRA</span>
+                        <h3>FREE FIRE LATAM</h3>
+                    </div>
+                </div>
+                <button class="btn-repeat" onclick="window.location.href='recarga.html?juego=Free%20Fire%20LATAM'">🔄 Repetir</button>
+            </div>
+
+            <div class="quick-packs" id="quick-packs"></div>
+        </section>
+
+        <section class="products-section">
+            <h2 class="center-title">SELECCIONA UN PRODUCTO</h2>
+
+            <div class="category-tabs">
+                <button class="tab-btn active" data-cat="juego">🎮 JUEGO <span class="count">1</span></button>
+                <button class="tab-btn" data-cat="gift">🎁 GIFT <span class="count">1</span></button>
+                <button class="tab-btn" data-cat="minijuego">🎯 MINIJUEGO <span class="count">1</span></button>
+            </div>
+
+            <div class="games-grid" id="games-grid"></div>
+        </section>
+
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item active">
+            <span class="nav-icon">🏠</span>
+            <span>Inicio</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="nav-icon">🎁</span>
+            <span>Premios</span>
+        </a>
+        <a href="#" class="nav-item support-center">
+            <div class="avatar-circle">🎧</div>
+            <span>Soporte</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="nav-icon">🧾</span>
+            <span>Pedidos</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="nav-icon">👤</span>
+            <span>Cuenta</span>
+        </a>
+    </nav>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+      </html>
+      
