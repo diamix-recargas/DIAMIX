@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIAMIX | Paso 2 de 4</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="comprobante.css">
+</head>
+<body>
+
+    <main class="step-container">
+        
+        <header class="step-header">
+            <div class="header-top">
+                <div>
+                    <span class="step-tag" id="step-label">MERCADO PAGO · PASO 2 DE 4</span>
+                    <h1 id="step-heading">Compartí el comprobante correcto</h1>
+                </div>
+                <button class="btn-close" onclick="window.location.href='index.html'">✕</button>
+            </div>
+
+            <div class="progress-segments">
+                <span class="seg active"></span>
+                <span class="seg active"></span>
+                <span class="seg"></span>
+                <span class="seg"></span>
+            </div>
+        </header>
+                <div class="content-body">
+            <p class="main-desc" id="step-desc">
+                Al terminar la transferencia, tocá <strong>Compartir comprobante</strong> en tu app. <strong>Ese archivo (imagen o PDF) es el que subís acá.</strong>
+            </p>
+
+            <div class="warning-box">
+                <p id="warning-text">
+                    Una captura de la pantalla "Transferiste" no sirve: no muestra el código ni el titular de tu cuenta. Si igual la subís, te vamos a pedir el nombre completo del dueño de la cuenta.
+                </p>
+            </div>
+        </div>
+
+        <footer class="step-footer">
+            <button class="btn-back" onclick="window.history.back()">←</button>
+            <button class="btn-next" id="btn-next-step">
+                Siguiente <span>→</span>
+            </button>
+        </footer>
+
+    </main>
+
+    <script src="comprobante-data.js"></script>
+    <script src="comprobante.js"></script>
+</body>
+              </html>
+              
