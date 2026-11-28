@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIAMIX | Confirmar Transferencia</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="orden-transferencia.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-left">
+            <div class="brand-badge">💎<span>DX</span></div>
+            <button class="apodo-btn"><span>@</span> Crea tu apodo ↗</button>
+        </div>
+        <div class="header-right">
+            <button class="icon-btn">
+                🔔<span class="notif-dot">8</span>
+            </button>
+            <div class="country-selector">
+                🇦🇷 <span>⌄</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="order-card">
+
+            <div class="order-top-row">
+                <div class="player-box">
+                    <div class="gem-icon">💎</div>
+                    <div>
+                        <h3 class="nick" id="player-nick">DIAMIX_PLAYER</h3>
+                        <p class="sub-info"><span id="pack-name">110 Diamantes</span> · ID: <strong id="player-id">10689382391</strong></p>
+                    </div>
+                </div>
+                <div class="total-box">
+                    <span class="t-lbl">Total a pagar</span>
+                    <strong class="t-val" id="top-total">ARS 1.600</strong>
+                </div>
+            </div>
+
+            <div class="selected-method-card">
+                <div class="radio-active"></div>
+                <div class="mp-ico">MP</div>
+                <div class="m-info">
+                    <div class="m-title-row">
+                        <h4>Mercado Pago</h4>
+                        <span class="auto-badge">⚡ Auto</span>
+                    </div>
+                    <p>Transferí al alias y subí el comprobante.</p>
+                </div>
+                <button class="btn-link-change" onclick="window.location.href='pago.html'">Cambiar</button>
+            </div>
+
+            <div class="steps-info-box">
+                <div class="steps-text">
+                    <span>✨</span>
+                    <div>
+                        <p>1. Transferí el total exacto al alias de abajo.</p>
+                        <p>2. Fijate que el titular sea el que figura en los datos.</p>
+                        <p class="extra-step hidden" id="extra-step">3. Subí el comprobante completo desde Compartir comprobante.</p>
+                        <button class="btn-ver-mas" id="btn-ver-mas">Ver más</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="seen-row">
+                <div class="seen-left">
+                    <span class="green-tick">✓</span>
+                    <span>Ya viste cómo pagar por transferencia</span>
+                </div>
+                <button class="btn-ver-nuevo" onclick="window.location.href='checkout-mp.html'">Ver de nuevo</button>
+            </div>
+
+            <div class="alert-red">
+                <div class="alert-head">
+                    <span class="red-bang">!</span>
+                    <h4>Cambiaron los datos de la cuenta</h4>
+                </div>
+                <p>Transferí solo al alias y al CVU que aparecen en tu pago. Si transferís a la cuenta anterior, el pago queda perdido y no podemos entregarte el pedido ni hacer un reembolso.</p>
+            </div>
+
+            <div class="alert-amber">
+                <span class="amber-tri">⚠️</span>
+                <p>Transferí exactamente <strong id="exact-amount">ARS 1.600</strong> desde una cuenta a tu nombre. Si el monto o el titular no coinciden, la acreditación puede demorar hasta 24 horas.</p>
+            </div>
+                        <div class="pagar-a-box">
+                <div class="pagar-head">
+                    <div class="bank-ico">🏦</div>
+                    <div>
+                        <span class="pagar-tag">PAGAR A</span>
+                        <h4 id="titular-name">DIAMIX RECARGAS</h4>
+                        <span class="cuit-sub">Cuenta Oficial Mercado Pago</span>
+                    </div>
+                </div>
+
+                <div class="pagar-row">
+                    <span class="p-lbl">Alias</span>
+                    <strong class="p-val" id="val-alias">diamix.recargas.mp</strong>
+                    <button class="btn-ico-copy" data-copy="diamix.recargas.mp">📋</button>
+                </div>
+
+                <div class="pagar-row">
+                    <span class="p-lbl">CVU</span>
+                    <strong class="p-val" id="val-cvu">0000003100014152324785</strong>
+                    <button class="btn-ico-copy" data-copy="0000003100014152324785">📋</button>
+                </div>
+
+                <div class="pagar-row">
+                    <span class="p-lbl">Monto</span>
+                    <strong class="p-val neon-money" id="val-monto">ARS 1.600</strong>
+                    <button class="btn-ico-copy" id="copy-monto-btn">📋</button>
+                </div>
+            </div>
+
+            <div class="coelsa-section">
+                <label class="coelsa-label" for="coelsa-input">CÓDIGO COELSA / REFERENCIA</label>
+                <div class="coelsa-input-wrap">
+                    <span class="hash-ico">#</span>
+                    <input type="text" id="coelsa-input" placeholder="JMQKYZ9QGPJ5XKYVNV50P3">
+                </div>
+                <p class="coelsa-hint">Subí el comprobante: leemos el COELSA ID automáticamente.</p>
+                <button class="link-where" onclick="window.location.href='subir-comprobante.html'">¿Dónde está el código?</button>
+            </div>
+
+            <div class="upload-card">
+                <div class="mini-receipt-preview" id="receipt-preview-box">
+                    <span class="mini-mp">Comprobante de transferencia</span>
+                    <strong class="mini-amt" id="mini-amt">ARS 1.600</strong>
+                    <span class="mini-code">Código: JMQKYZ9QGPJ5XKYV</span>
+                </div>
+
+                <div class="upload-right">
+                    <h4>Subí la foto del comprobante</h4>
+                    <p>✨ Nuestra IA lee el COELSA ID por vos</p>
+
+                    <input type="file" id="file-input" accept="image/png, image/jpeg, application/pdf" hidden>
+                    <button class="btn-upload-green" id="btn-upload">
+                        <span>🖼️</span> <span id="upload-btn-text">Subir foto</span>
+                    </button>
+                    <span class="file-formats" id="file-status">JPG, PNG o PDF</span>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <div class="bottom-bar">
+        <button class="btn-back" onclick="window.history.back()">‹</button>
+        <div class="bottom-summary">
+            <div class="b-gem">💎</div>
+            <div>
+                <span class="b-tag">TU RECARGA</span>
+                <h4 id="bottom-pack">110 Diamantes</h4>
+                <p id="bottom-game">Free Fire LATAM</p>
+                <strong class="b-price" id="bottom-total">ARS 1.600</strong>
+            </div>
+        </div>
+        <button class="btn-confirm" id="btn-confirm" disabled>
+            <span>🛡️</span> Confirmar <span>→</span>
+        </button>
+    </div>
+
+    <div id="success-modal" class="modal hidden">
+        <div class="modal-card">
+            <div class="success-badge">✓</div>
+            <h3>¡Comprobante Enviado!</h3>
+            <p id="success-msg">Tu recarga está siendo procesada automáticamente por DIAMIX.</p>
+            <div class="order-ticket" id="ticket-info"></div>
+            <button class="btn-home" onclick="window.location.href='index.html'">VOLVER AL INICIO</button>
+        </div>
+    </div>
+
+    <script src="orden-transferencia-data.js"></script>
+    <script src="orden-transferencia.js"></script>
+</body>
+</html>
