@@ -49,4 +49,5 @@ document.addEventListener('DOMContentLoaded', () => {
         window.location.href = `comprobante.html?juego=${encodeURIComponent(juego)}&pack=${encodeURIComponent(pack)}&total=${encodeURIComponent(total)}&id=${encodeURIComponent(playerId)}`;
     };
 });
+                        
                  
