@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIAMIX | Recargar Diamantes</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="recarga.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-left">
+            <div class="brand-badge">💎<span>DX</span></div>
+            <button class="apodo-btn"><span>@</span> Crea tu apodo ↗</button>
+        </div>
+        <div class="header-right">
+            <button class="icon-btn">
+                🔔<span class="notif-dot">8</span>
+            </button>
+            <div class="country-selector">
+                🇦🇷 <span>⌄</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="game-hero">
+        <div class="hero-top-row">
+            <div class="hero-top-pill">🇦🇷 Argentina ⌄</div>
+            <div class="hero-game-pill" id="selected-game-name">🔥 Free Fire LATAM</div>
+        </div>
+        <div class="trust-badges">
+            <div class="t-badge"><span>🛡️</span> Pago seguro</div>
+            <div class="t-badge"><span>⚡</span> Al instante</div>
+            <div class="t-badge"><span>🎧</span> Soporte 24/7</div>
+        </div>
+    </section>
+
+    <main class="container">
+
+        <div class="countries-bar">
+            <span>¿En qué países funciona?</span>
+            <div class="flags-right">
+                <span>🇦🇷 🇨🇴 🇲🇽 🇻🇪 🇪🇸</span>
+                <span class="muted">17 países ⌄</span>
+            </div>
+        </div>
+
+        <section class="step-block">
+            <div class="step-row-header">
+                <div class="step-title">
+                    <span class="num-circle" id="step1-badge">1</span>
+                    <h2>Tu ID de juego</h2>
+                </div>
+                <div class="id-actions">
+                    <button class="btn-chip-green">☰ Mis IDs</button>
+                    <button class="btn-chip-blue" id="btn-save-id">🔖 Guardar ID</button>
+                </div>
+            </div>
+
+            <input type="text" id="game-id-input" class="dark-input" placeholder="123456789" inputmode="numeric">
+            <p class="helper-text" id="id-status">El ID se valida automáticamente antes de cobrar.</p>
+        </section>
+                <section class="step-block">
+            <div class="step-row-header">
+                <div class="step-title">
+                    <span class="num-circle done" id="step2-badge">✓</span>
+                    <h2>Elegí tu pack</h2>
+                </div>
+                <button class="btn-discount" id="btn-coupon">🏷️ Código de descuento</button>
+            </div>
+
+            <div class="pack-tabs">
+                <button class="p-tab active" data-tab="diamantes">Diamantes</button>
+                <button class="p-tab" data-tab="cajas">Cajas EVO</button>
+                <button class="p-tab" data-tab="pase">Pase Booyah</button>
+                <button class="p-tab" data-tab="tokens">Tokens EVO</button>
+            </div>
+
+            <div class="packs-grid" id="packs-grid"></div>
+        </section>
+
+        <section class="notify-section">
+            <div class="notify-header">
+                <div class="notify-title">
+                    <span class="check-circle">✓</span>
+                    <h3>Te avisamos a</h3>
+                </div>
+                <button class="btn-edit" id="btn-edit-contact">✎ Cambiar</button>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-left">
+                    <span class="user-icon">👤</span>
+                    <div>
+                        <div class="phone-row">
+                            <strong id="user-phone">+54 9 11 0000-0000</strong>
+                            <span class="verified-tick">✓</span>
+                        </div>
+                        <div class="email-row" id="user-email">jugador@diamix.com</div>
+                    </div>
+                </div>
+                <span class="account-tag">DE TU CUENTA</span>
+            </div>
+        </section>
+
+        <label class="terms-box" id="terms-box">
+            <input type="checkbox" id="terms-check" checked>
+            <span class="custom-check">✓</span>
+            <span class="terms-text">Acepto los <u>Términos y Condiciones</u> al proceder con la compra.</span>
+        </label>
+
+    </main>
+
+    <div class="checkout-dock">
+        <div class="dock-top" id="toggle-summary">
+            <div class="dock-item-info">
+                <span>💎</span>
+                <strong id="dock-pack-title">110 Diamantes</strong>
+                <span class="dock-sep">·</span>
+                <span class="dock-game" id="dock-game-title">Free Fire LATAM</span>
+            </div>
+            <span class="dock-resumen">Resumen <span id="resumen-arrow">^</span></span>
+        </div>
+
+        <div class="dock-details hidden" id="dock-details">
+            <div class="det-row"><span>ID Jugador:</span><strong id="det-id">Sin ingresar</strong></div>
+            <div class="det-row"><span>Descuento:</span><strong id="det-disc">ARS 0</strong></div>
+            <div class="det-row"><span>Entrega:</span><strong style="color:#00ff66">Automática (1 min)</strong></div>
+        </div>
+
+        <div class="dock-bottom">
+            <button class="btn-back" onclick="window.location.href='index.html'">‹</button>
+            <div class="total-box">
+                <span class="total-label">TOTAL</span>
+                <div class="total-amount">ARS <strong id="dock-total">1.600</strong></div>
+            </div>
+            <button class="btn-pay" id="btn-pay">
+                <span>🔒</span> Pagar <span>→</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="recarga-data.js"></script>
+    <script src="recarga.js"></script>
+</body>
+</html>
