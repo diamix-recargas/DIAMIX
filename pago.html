@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIAMIX | Elegí tu método de pago</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="pago.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-left">
+            <div class="brand-badge">💎<span>DX</span></div>
+            <button class="apodo-btn"><span>@</span> Crea tu apodo ↗</button>
+        </div>
+        <div class="header-right">
+            <button class="icon-btn">
+                🔔<span class="notif-dot">8</span>
+            </button>
+            <div class="country-selector">
+                🇦🇷 <span>⌄</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="payment-wrapper">
+            
+            <div class="order-summary-top">
+                <div class="player-pack-box">
+                    <div class="gem-square">💎</div>
+                    <div>
+                        <h3 class="nickname" id="player-nick">DIAMIX_PLAYER</h3>
+                        <p class="pack-id-sub">
+                            <span id="summary-pack">110 Diamantes</span> · ID: <strong id="summary-id">10689382391</strong>
+                        </p>
+                    </div>
+                </div>
+                <div class="total-right">
+                    <span class="t-label">Total a pagar</span>
+                    <strong class="t-value" id="top-total">Al elegir el pago</strong>
+                </div>
+  </div>
+              <div class="method-header">
+                <span class="wallet-ico">💳</span>
+                <h2>Elegí tu método de pago</h2>
+                <span>🇦🇷</span>
+            </div>
+
+            <div class="methods-list" id="methods-list"></div>
+
+            <div class="guarantees-row">
+                <span><strong class="g-check">✓</strong> Pago seguro</span>
+                <span><strong class="g-check">✓</strong> Entrega automática</span>
+                <span><strong class="g-check">✓</strong> Soporte 24/7</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <div class="bottom-checkout">
+        <button class="btn-back" onclick="window.history.back()">‹</button>
+        <div class="recarga-info">
+            <div class="gem-mini">💎</div>
+            <div>
+                <span class="rec-tag">TU RECARGA</span>
+                <h4 id="bottom-pack">110 Diamantes</h4>
+                <p id="bottom-game">Free Fire LATAM</p>
+                <span class="rec-est">Estimado ARS <strong id="bottom-price">1.600</strong></span>
+            </div>
+        </div>
+        <button class="btn-cambiar" onclick="window.location.href='recarga.html'">Cambiar</button>
+    </div>
+
+    <script src="pago-data.js"></script>
+    <script src="pago.js"></script>
+</body>
+</html>
