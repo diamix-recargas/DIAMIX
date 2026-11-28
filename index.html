@@ -43,40 +43,39 @@
                 <button class="btn-outline">Ver todas ↗</button>
             </div>
 
-            <div class="carousel-wrapper" id="news-carousel"></div>
+            <div class="carousel-wrapper" id="novedades-track"></div>
 
             <div class="carousel-controls">
-                <div class="page-indicator"><strong id="slide-num">01</strong> / 03</div>
-                <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+                <div class="page-indicator"><strong id="slide-actual">01</strong> / 03</div>
+                <div class="progress-bar"><div class="progress-fill" id="line-active"></div></div>
                 <div class="arrows">
-                    <button id="prev-slide" class="arrow-btn">←</button>
-                    <button id="next-slide" class="arrow-btn">→</button>
+                    <button id="btn-prev" class="arrow-btn">←</button>
+                    <button id="btn-next" class="arrow-btn">→</button>
                 </div>
             </div>
-        </section>
-
-        <section class="repeat-card">
+                                                           </section>
+                <section class="repeat-card">
             <div class="repeat-header">
                 <div class="game-mini">
                     <div class="game-thumb">🔥</div>
                     <div>
-                        <span class="repeat-tag">● REPETIR COMPRA</span>
+                        <span class="repeat-tag">● RECARGA RÁPIDA</span>
                         <h3>FREE FIRE LATAM</h3>
                     </div>
                 </div>
-                <button class="btn-repeat" onclick="window.location.href='recarga.html?juego=Free%20Fire%20LATAM'">🔄 Repetir</button>
+                <button class="btn-repeat" onclick="window.location.href='recarga.html?juego=Free%20Fire%20LATAM'">💎 Comprar</button>
             </div>
 
-            <div class="quick-packs" id="quick-packs"></div>
+            <div class="quick-packs" id="packs-strip"></div>
         </section>
 
         <section class="products-section">
             <h2 class="center-title">SELECCIONA UN PRODUCTO</h2>
 
             <div class="category-tabs">
-                <button class="tab-btn active" data-cat="juego">🎮 JUEGO <span class="count">1</span></button>
-                <button class="tab-btn" data-cat="gift">🎁 GIFT <span class="count">1</span></button>
-                <button class="tab-btn" data-cat="minijuego">🎯 MINIJUEGO <span class="count">1</span></button>
+                <button class="cat-btn tab-btn active" data-cat="juego">🎮 JUEGO <span class="badge-num count">1</span></button>
+                <button class="cat-btn tab-btn" data-cat="gift">🎁 GIFT <span class="badge-num count">1</span></button>
+                <button class="cat-btn tab-btn" data-cat="minijuego">🎯 MINIJUEGO <span class="badge-num count">1</span></button>
             </div>
 
             <div class="games-grid" id="games-grid"></div>
@@ -110,5 +109,5 @@
     <script src="data.js"></script>
     <script src="script.js"></script>
 </body>
-      </html>
-      
+</html>
+
