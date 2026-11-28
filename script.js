@@ -4,30 +4,51 @@ document.addEventListener('DOMContentLoaded', () => {
     const gamesGrid = document.getElementById('games-grid');
     let slideIndex = 0;
 
-    const firstBadge = document.querySelector('.cat-btn[data-cat="juego"] .badge-num');
-    if (firstBadge) firstBadge.textContent = "1";
+    if (packsStrip) packsStrip.style.display = 'none';
 
-    HOME_DATA.novedades.forEach(nov => {
+    const bannersInicio = [
+        {
+            tag: "DESTACADO • FREE FIRE",
+            titulo: "🔥 RECARGAS FREE FIRE LATAM AL INSTANTE",
+            sub: "ENTREGA AUTOMÁTICA 24/7"
+        },
+        {
+            tag: "CUPÓN ACTIVO",
+            titulo: "💎 USÁ EL CÓDIGO FRIX Y AHORRÁ EN TU RECARGA",
+            sub: "DESCUENTO INMEDIATO"
+        },
+        {
+            tag: "MINI INFLUENCER",
+            titulo: "🚀 CONVIÉRTETE EN MINI INFLUENCER DE DIAMIX",
+            sub: "GANÁ DIAMANTES GRATIS"
+        }
+    ];
+
+    bannersInicio.forEach(nov => {
         const card = document.createElement('div');
-        card.className = 'nov-card';
+        card.className = 'promo-card';
+        card.style.cursor = 'pointer';
         card.innerHTML = `
-            <span class="nov-tag">${nov.tag}</span>
-            <h3>${nov.titulo}</h3>
-            <div class="nov-bottom">
+            <span class="promo-badge">${nov.tag}</span>
+            <h3 style="font-size:1.35rem;">${nov.titulo}</h3>
+            <div class="promo-footer">
                 <span>${nov.sub}</span>
-                <div class="nov-arrow">→</div>
+                <div class="promo-arrow">→</div>
             </div>
         `;
+        card.onclick = () => {
+            window.location.href = 'recarga.html?juego=Free%20Fire%20LATAM';
+        };
         track.appendChild(card);
     });
 
     function moverCarrusel(nuevoIndice) {
-        const total = HOME_DATA.novedades.length;
+        const total = bannersInicio.length;
         if (nuevoIndice < 0) nuevoIndice = total - 1;
         if (nuevoIndice >= total) nuevoIndice = 0;
         slideIndex = nuevoIndice;
 
-        const cards = document.querySelectorAll('.nov-card');
+        const cards = document.querySelectorAll('.promo-card');
         track.scrollLeft = cards[slideIndex].offsetLeft - 16;
 
         document.getElementById('slide-actual').textContent = `0${slideIndex + 1}`;
@@ -36,21 +57,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('btn-next').onclick = () => moverCarrusel(slideIndex + 1);
     document.getElementById('btn-prev').onclick = () => moverCarrusel(slideIndex - 1);
-                  HOME_DATA.repetirPacks.forEach(p => {
-        const item = document.createElement('div');
-        item.className = 'mini-pack';
-        item.innerHTML = `
-            <div>
-                <div class="mp-title">${p.cant}</div>
-                <div class="mp-price"><small>ARS</small> ${p.precio}</div>
-            </div>
-            <div class="mp-gem">💎</div>
-        `;
-        item.onclick = () => {
-            window.location.href = `recarga.html?juego=Free%20Fire%20LATAM&pack=${encodeURIComponent(p.cant)}`;
-        };
-        packsStrip.appendChild(item);
-    });
 
     function cargarProductos(cat) {
         gamesGrid.innerHTML = '';
@@ -96,8 +102,9 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('btn-apodo').onclick = () => {
         const apodo = prompt('Elige tu apodo gamer para DIAMIX:');
         if (apodo) {
-            document.getElementById('btn-apodo').innerHTML = `<span class="at-icon">@</span> ${apodo}`;
+            document.getElementById('btn-apodo').innerHTML = `<span>@</span> ${apodo}`;
         }
     };
 });
+        
                                         
