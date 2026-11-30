@@ -23,7 +23,7 @@ body {
     color: var(--text-white);
     max-width: 520px;
     margin: 0 auto;
-    min-height: 100vh;
+    min-height: 100dvh;
     border-left: 1px solid #14171d;
     border-right: 1px solid #14171d;
 }
@@ -32,7 +32,7 @@ body {
     padding: 1.4rem 1.15rem 1.6rem;
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
+    min-height: 100dvh;
 }
 
 .header-top {
